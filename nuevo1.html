@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para mi amor ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      position: relative;
+    }
+
+    h1 {
+      position: absolute;
+      top: 30px;
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+      font-size: 2.2em;
+      text-align: center;
+      width: 100%;
+    }
+
+    .frase {
+      position: absolute;
+      top: -50px;
+      font-size: 1.4em;
+      font-weight: bold;
+      animation: caer 6s linear forwards;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    @keyframes caer {
+      from { transform: translateY(-50px); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+
+    .oso {
+      position: absolute;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 250px; 
+      /* Contenedor vacío, listo para efectos futuros */
+    }
+
+    .destello, .particula {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .destello {
+      width: 30px;
+      height: 30px;
+      background: radial-gradient(circle, #fff, rgba(255,255,255,0));
+      opacity: 1;
+      transform: scale(0);
+      transition: all 0.5s ease-out;
+    }
+
+    .particula {
+      width: 6px;
+      height: 6px;
+      opacity: 1;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Para la niña más payasa que he conocido 💖</h1>
+
+  <div class="oso">
+    <!-- Contenedor vacío -->
+  </div>
+
+  <script>
+    const frases = [
+      "🌟 Eres mi todo 🌟",
+      "✨ Todo de ti es perfecto ✨",
+      "💖 Eres mi luz 💖",
+      "🌸 Mi vida cambió por ti 🌸",
+      "😍 Eres increíble 😍",
+      "🌹 Preciosa en todos los sentidos 🌹",
+      "💫 Eres mi razón de sonreír 💫",
+      "🌞 Iluminas mis días 🌞",
+      "🌙 Mi paz y mi calma 🌙",
+      "🔥 Eres mi fuerza 🔥",
+      "💎 Lo más valioso que tengo 💎",
+      "🍀 Suerte de tenerte en mi vida 🍀",
+      "💞 Eres mi felicidad 💞",
+      "🥰 Eres perfecta para mí 🥰",
+      "🎶 Todo contigo es mágico 🎶",
+      "💘 Eres mi razón de ser 💘",
+      "🌈 Eres mi arcoíris después de la tormenta 🌈",
+      "⚡ Eres mi energía cada día ⚡",
+      "💕 No hay nadie como tú 💕",
+      "🌹 Eres un sueño hecho realidad 🌹"
+    ];
+
+    const colores = [
+      "#ff4d6d", "#ff9a00", "#1e90ff",
+      "#32cd32", "#ff1493", "#9400d3",
+      "#ffa500", "#ff69b4", "#00ced1", "#ff6347"
+    ];
+
+    function crearFrase() {
+      const frase = document.createElement("div");
+      frase.classList.add("frase");
+      frase.textContent = frases[Math.floor(Math.random() * frases.length)];
+      frase.style.color = colores[Math.floor(Math.random() * colores.length)];
+      frase.style.left = Math.random() * window.innerWidth + "px";
+
+      // Fuegos artificiales al hacer clic en la frase
+      frase.addEventListener("click", e => {
+        e.stopPropagation();
+        crearFuegosArtificiales(e.clientX, e.clientY);
+      });
+
+      document.body.appendChild(frase);
+      setTimeout(() => frase.remove(), 6000);
+    }
+
+    setInterval(crearFrase, 500);
+
+    // Destellos al hacer clic en la pantalla
+    function crearDestello(x, y) {
+      const destello = document.createElement("div");
+      destello.classList.add("destello");
+      destello.style.left = x - 15 + "px";
+      destello.style.top = y - 15 + "px";
+      destello.style.background = `radial-gradient(circle, ${colores[Math.floor(Math.random() * colores.length)]}, rgba(255,255,255,0))`;
+      document.body.appendChild(destello);
+      requestAnimationFrame(() => {
+        destello.style.transform = "scale(2)";
+        destello.style.opacity = "0";
+      });
+      setTimeout(() => destello.remove(), 500);
+    }
+
+    document.addEventListener("click", e => crearDestello(e.clientX, e.clientY));
+    document.addEventListener("touchstart", e => {
+      const touch = e.touches[0];
+      crearDestello(touch.clientX, touch.clientY);
+    });
+
+    // Fuegos artificiales al hacer clic en la frase
+    function crearFuegosArtificiales(x, y) {
+      const numParticulas = 30;
+      for (let i = 0; i < numParticulas; i++) {
+        const particula = document.createElement("div");
+        particula.classList.add("particula");
+        particula.style.background = colores[Math.floor(Math.random() * colores.length)];
+        particula.style.left = x + "px";
+        particula.style.top = y + "px";
+        document.body.appendChild(particula);
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * 100 + 50;
+        const targetX = x + distance * Math.cos(angle);
+        const targetY = y + distance * Math.sin(angle);
+
+        particula.style.transition = `all 0.8s ease-out`;
+        requestAnimationFrame(() => {
+          particula.style.left = targetX + "px";
+          particula.style.top = targetY + "px";
+          particula.style.opacity = 0;
+        });
+
+        setTimeout(() => particula.remove(), 800);
+      }
+    }
+  </script>
+</body>
+</html>
